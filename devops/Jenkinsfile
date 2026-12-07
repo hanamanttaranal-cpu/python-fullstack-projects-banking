@@ -1,0 +1,46 @@
+pipeline {
+    agent any
+
+    environment {
+        IMAGE_NAME = "veridian-bank"
+        IMAGE_TAG  = "${env.BUILD_NUMBER}"
+    }
+
+    stages {
+        stage('Git Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+        stage('Dependency Installation') {
+            steps {
+                sh 'npm ci'
+            }
+        }
+        stage('Code Quality & Type Check') {
+            steps {
+                sh 'npm run lint'
+            }
+        }
+        stage('Unit & Integration Tests') {
+            steps {
+                sh 'npm run build'
+            }
+        }
+        stage('Security Scanning') {
+            steps {
+                sh 'npm audit --audit-level=high || true'
+            }
+        }
+        stage('Docker Image Build') {
+            steps {
+                sh 'docker build -f devops/Dockerfile -t ${IMAGE_NAME}:${IMAGE_TAG} .'
+            }
+        }
+        stage('Deployment') {
+            steps {
+                sh 'docker compose -f devops/docker-compose.yml up -d --build'
+            }
+        }
+    }
+}

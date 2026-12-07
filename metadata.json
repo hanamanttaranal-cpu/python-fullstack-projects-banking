@@ -1,0 +1,6 @@
+{
+  "name": "Veridian Bank",
+  "description": "AI-Powered Smart Banking Management System with double-entry ledger, role-based dashboards, financial analytics, and read-only AI banking assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
